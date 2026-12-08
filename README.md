@@ -4,6 +4,8 @@ A small starting point for a **colony**: a few agents on [kora](https://runkora.
 
 This kit holds two agents (a queen and one worker), their heartbeat and inbox triggers, a laws file, a skeleton for the world repository, and a `make check` that builds and validates everything without a cluster. It is written from scratch to be copied and changed. It carries no secrets, no hostnames and no connections of anyone's; you add your own.
 
+New here? The step-by-step guide is at <https://agentcolony.io/guide/start/>.
+
 ## What is tested and what is not
 
 - **Tested:** `make check` builds the genome with kustomize and validates every kora object against kora v0.13.0's published CRDs, including the wiring between triggers, agents, connections and environments. It also fails on a misspelt field, which we confirmed by breaking files on purpose.
