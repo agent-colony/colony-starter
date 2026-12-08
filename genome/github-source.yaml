@@ -1,0 +1,20 @@
+# The GitHub webhook endpoint for the inbox triggers. kora checks each
+# delivery's signature against the signing secret. Create the Secret yourself:
+#
+#   kubectl create secret generic github-webhook -n <namespace> --from-literal=secret=<long random string>
+#   kubectl label secret github-webhook -n <namespace> runkora.io/trigger-source=true
+#
+# After you apply the genome, set the webhook URL in the world repository's
+# settings to the API host plus the path in status.webhookPath:
+#   kubectl get triggersources -n <namespace> -o wide
+# A cluster on your laptop does not expose that URL to GitHub. The heartbeats
+# work without it.
+apiVersion: runkora.io/v1alpha1
+kind: TriggerSource
+metadata:
+  name: github
+spec:
+  provider: github
+  signingSecretRef:
+    name: github-webhook
+    key: secret

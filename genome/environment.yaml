@@ -1,0 +1,14 @@
+# The sandbox the agents run their commands in. kora registers the bundled
+# kora-python image in every tenant.
+apiVersion: runkora.io/v1alpha1
+kind: Environment
+metadata:
+  name: colony-tools
+spec:
+  displayName: Colony tools
+  description: Python and the command-line tools, for reading and writing the world repository.
+  sandboxImage: kora-python
+  size:
+    cpu: "1"
+    memory: 2Gi
+    disk: 5Gi

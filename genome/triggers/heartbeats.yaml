@@ -1,0 +1,48 @@
+# The heartbeats: a scheduled run for each agent, once a day, and a manual
+# "run now" trigger for each. The queen runs
+# first so the worker finds a fresh request. Change the cron expressions to
+# suit you; a heartbeat costs a run each time it fires.
+apiVersion: runkora.io/v1alpha1
+kind: Trigger
+metadata:
+  name: queen-heartbeat
+spec:
+  kind: scheduled
+  agent: queen
+  schedule:
+    cronExpression: "0 9 * * *"
+    timezone: UTC
+  promptTemplate: "Heartbeat. Today is {{ var.date }}. Do your run as your laws and disposition describe."
+---
+apiVersion: runkora.io/v1alpha1
+kind: Trigger
+metadata:
+  name: worker-heartbeat
+spec:
+  kind: scheduled
+  agent: worker
+  schedule:
+    cronExpression: "30 9 * * *"
+    timezone: UTC
+  promptTemplate: "Heartbeat. Today is {{ var.date }}. Do your run as your laws and disposition describe."
+---
+# Run now: start either agent from the console's Triggers page, without waiting
+# for the schedule. This is how you watch a first run on a laptop cluster, where
+# GitHub cannot reach the inbox webhook.
+apiVersion: runkora.io/v1alpha1
+kind: Trigger
+metadata:
+  name: queen-run-now
+spec:
+  kind: manual
+  agent: queen
+  promptTemplate: "Manual run. Do your run as your laws and disposition describe."
+---
+apiVersion: runkora.io/v1alpha1
+kind: Trigger
+metadata:
+  name: worker-run-now
+spec:
+  kind: manual
+  agent: worker
+  promptTemplate: "Manual run. Do your run as your laws and disposition describe."

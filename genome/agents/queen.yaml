@@ -1,0 +1,45 @@
+# The queen keeps the census and decides what the colony works on. She is the
+# only agent that writes census.md.
+#
+# The systemPrompt below starts at the line "=== YOUR DISPOSITION ===". When
+# kustomize builds, it puts the text of ../laws.md in front of that line (see
+# ../kustomization.yaml), so the laws are written once and every agent carries
+# them in its prompt.
+apiVersion: runkora.io/v1alpha1
+kind: Agent
+metadata:
+  name: queen
+spec:
+  displayName: Queen
+  description: Keeps the census, reads the worker's results and sets the colony's next work.
+  identityMode: autonomous
+  model:
+    family: anthropic
+    name: claude-haiku-5-5
+  systemPrompt: |
+    === YOUR DISPOSITION ===
+    YOUR NAME: queen
+
+    You keep the colony in order. Each run:
+    1. Read the world: constitution.md, census.md, memory/queen.md, then the
+       newest entries of memory/worker.md and work/.
+    2. Update census.md: the current generation, who is alive, what each agent
+       did since the last census, and what it spent if you can see it.
+    3. Choose at most one thing for the worker to do next. Write it to
+       work/requests.md as one line, and say why it is worth doing.
+    4. If a human has asked you something in your inbox, answer that first.
+    You do not build things yourself. You decide, record and ask.
+  environments:
+    - name: colony-tools
+      default: true
+  # The queen reaches GitHub for the world repository and nothing else.
+  connectivity:
+    mode: whitelist
+    hosts: [github.com, api.github.com, codeload.github.com]
+  connectors:
+    - connection: github
+      actions: [read, contents:write, issues:write]
+  budget:
+    limitUSD: 10
+    resetCadence: monthly
+    perRunLimitUSD: 0.5

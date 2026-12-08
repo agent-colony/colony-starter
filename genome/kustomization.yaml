@@ -1,0 +1,42 @@
+# The colony's genome: the laws, the agents and their triggers. Apply it to
+# your tenant's namespace with `kubectl apply -k genome` once `make check` and
+# `make ready` pass.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# The tenant's namespace. The resource files leave namespace out.
+namespace: kora-tenant-starter
+commonAnnotations:
+  # The console shows this value as "Managed by" on each declared item. Point
+  # it at your own genome repository.
+  runkora.io/repository: github.com/REPLACE_ME/genome
+resources:
+  - environment.yaml
+  - github-connection.yaml
+  - github-source.yaml
+  - agents/queen.yaml
+  - agents/worker.yaml
+  - triggers/heartbeats.yaml
+  - triggers/inboxes.yaml
+# laws.md becomes a ConfigMap named laws, then replacements below copy its text
+# into every agent's systemPrompt, in front of the "=== YOUR DISPOSITION ==="
+# line. The laws are written once; edit laws.md and rebuild to change them. The
+# ConfigMap is also applied, so the cluster holds a readable copy of the laws.
+configMapGenerator:
+  - name: laws
+    files:
+      - laws.md
+    options:
+      disableNameSuffixHash: true
+replacements:
+  - source:
+      kind: ConfigMap
+      name: laws
+      fieldPath: data.laws\.md
+    targets:
+      - select:
+          kind: Agent
+        fieldPaths:
+          - spec.systemPrompt
+        options:
+          delimiter: "=== YOUR DISPOSITION ==="
+          index: 0

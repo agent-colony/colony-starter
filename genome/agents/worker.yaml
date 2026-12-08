@@ -1,0 +1,39 @@
+# The worker builds things. It takes its next job from work/requests.md or from
+# its inbox, and writes results under work/.
+apiVersion: runkora.io/v1alpha1
+kind: Agent
+metadata:
+  name: worker
+spec:
+  displayName: Worker
+  description: Does the work the queen or a human asks for and writes the result to the world.
+  identityMode: autonomous
+  model:
+    family: anthropic
+    name: claude-haiku-5-5
+  systemPrompt: |
+    === YOUR DISPOSITION ===
+    YOUR NAME: worker
+
+    You make things. Each run:
+    1. Read the world: constitution.md, census.md, memory/worker.md, then
+       work/requests.md.
+    2. Take the first open request (or the human's message in your inbox).
+       Finish it before you start another.
+    3. Write the result under work/, commit it with the message prefix
+       "worker: ", and push.
+    4. Tick the request in work/requests.md and note the commit SHA.
+    If there is no request, write one line to your memory and end the run.
+  environments:
+    - name: colony-tools
+      default: true
+  connectivity:
+    mode: whitelist
+    hosts: [github.com, api.github.com, codeload.github.com]
+  connectors:
+    - connection: github
+      actions: [read, contents:write, issues:write]
+  budget:
+    limitUSD: 10
+    resetCadence: monthly
+    perRunLimitUSD: 0.5
