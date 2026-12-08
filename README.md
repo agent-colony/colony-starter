@@ -63,4 +63,4 @@ kora.version       the kora release the checker validates against
 - The build also emits a ConfigMap named `laws`, so the cluster holds a readable copy of the laws.
 - The model is `anthropic/claude-haiku-5-5` as in kora's examples; it must be registered in your cluster. The quickstart registers it through OpenRouter.
 - Models can loop or invent tool calls, small local ones more than hosted ones. Watch the first runs.
-- This kit has no licence file yet. Add one before you publish a copy.
+- The kit is released under the MIT licence (see `LICENSE`). Keep the notice when you copy it.
