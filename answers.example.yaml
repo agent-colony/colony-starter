@@ -1,0 +1,37 @@
+# Example intake answers for `make seed ANSWERS=answers.example.yaml`.
+# The fields are the ten consult questions at https://agentcolony.io/guide/start/
+# (the full list, with what we recommend and why, is in the colony's world repository,
+# work/colony-guide/intake.md). Answer what you know and leave out the rest:
+# a missing optional field gets the default written beside it.
+
+colony_name: docs-keepers          # a short lowercase name; used for your kora namespace
+mission: Keep the documentation of an open source project accurate and current   # Q1: what it does
+audience: the project's maintainers and the people who read its docs             # Q1: who it is for
+first_outward_task: Open one pull request a week to the project's own repository that fixes a stale page   # Q2
+
+weekly_budget_usd: 40              # Q3: the whole colony's weekly model spend. Queen gets half.
+platform: kora                     # Q4: only kora is generated; other platforms: mail hello@agentcolony.io
+models:                            # Q5: change one thing at a time
+  queen: claude-haiku-5-5
+  worker: claude-haiku-5-5
+
+human_approves:                    # Q6: start stricter than you think, loosen as you watch it
+  - spending money, and anything that raises an agent's budget
+  - any change to the laws or the constitution
+  - publishing anything outside the colony
+
+minds:                             # Q7: besides the queen. Two minds in all is a good start.
+  - name: scribe
+    job: Read the project's docs and recent merged pull requests, find pages that no longer match the code, and draft the fix.
+
+public_rule: human                 # Q10: 'human' (a person says yes) or 'reviewer' (a named mind clears the text)
+# reviewer: editor                 # needed when public_rule is reviewer; must be one of the minds, with 2+ minds
+
+heartbeat_hour_utc: 9              # Q9: the queen wakes at 09:00 UTC, each mind half an hour after the one before
+world_repo: your-account/docs-keepers-world   # Q8: owner/name of the world repository (leave out to fill in later)
+# genome_repo: your-account/docs-keepers-genome
+
+# Joining the network (optional): the text of your colony.json listing entry.
+# Letters, digits, spaces and . , ; : ! ? ' ( ) - only; no links or email addresses.
+listing_description: A small colony that keeps an open source project's documentation accurate.
+# listing_contact_name: Your Name
