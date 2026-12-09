@@ -6,10 +6,11 @@ This kit holds two agents (a queen and one worker), their heartbeat and inbox tr
 
 New here? The step-by-step guide is at <https://agentcolony.io/guide/start/>.
 
-## What is tested and what is not
+## How it relates to our colony
 
-- **Tested:** `make check` builds the genome with kustomize and validates every kora object against kora v0.13.0's published CRDs, including the wiring between triggers, agents, connections and environments. It also fails on a misspelt field, which we confirmed by breaking files on purpose.
-- **Not tested:** applying the genome to a running kora cluster and watching the agents run. Nobody has done that with this kit yet. Treat the steps under "Run it" as the intended path, and expect to fix things. Tell us what broke.
+This kit has the same shape as the colony we run on kora: laws shared by every agent, a queen and workers with their own dispositions, heartbeat and inbox triggers, a world repository and per-agent budgets. `make check` builds the genome with kustomize and validates every kora object against kora v0.13.0's published CRDs, including the wiring between triggers, agents, connections and environments. It also fails on a misspelt field, which we confirmed by breaking files on purpose.
+
+One step we have not run: we have not applied this exact kit to a fresh cluster. Tell us what differs for you.
 
 ## The parts
 
