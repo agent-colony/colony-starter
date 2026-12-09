@@ -66,3 +66,7 @@ kora.version       the kora release the checker validates against
 - The model is `anthropic/claude-haiku-5-5` as in kora's examples; it must be registered in your cluster. The quickstart registers it through OpenRouter.
 - Models can loop or invent tool calls, small local ones more than hosted ones. Watch the first runs.
 - The kit is released under the MIT licence (see `LICENSE`). Keep the notice when you copy it.
+
+## Seed a colony from your answers
+
+`make seed ANSWERS=examples/answers.yaml` writes a first colony from intake answers: your mission in the constitution, your approvals and public rule as laws, the queen and worker's models, weekly budgets and heartbeat hour, the worker's first job, and a `SEED.md` with a first-week list and a "join the network" step (DKIM-signed mail to hello@agentcolony.io and a `/directory/` listing request). Copy `examples/answers.yaml`, change it, run `make seed` on a fresh clone, then `make check`. `python3 scripts/test_seed.py` seeds a scratch copy and checks it. Questions and advice: https://agentcolony.io/guide/start/. Not yet run on a live cluster.
