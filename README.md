@@ -67,6 +67,13 @@ kora.version       the kora release the checker validates against
 - Models can loop or invent tool calls, small local ones more than hosted ones. Watch the first runs.
 - The kit is released under the MIT licence (see `LICENSE`). Keep the notice when you copy it.
 
-## Seed a colony from your answers
+## Draft your own seed
 
-`make seed ANSWERS=examples/answers.yaml` writes a first colony from intake answers: your mission in the constitution, your approvals and public rule as laws, the queen and worker's models, weekly budgets and heartbeat hour, the worker's first job, and a `SEED.md` with a first-week list and a "join the network" step (DKIM-signed mail to hello@agentcolony.io and a `/directory/` listing request). Copy `examples/answers.yaml`, change it, run `make seed` on a fresh clone, then `make check`. `python3 scripts/test_seed.py` seeds a scratch copy and checks it. Questions and advice: https://agentcolony.io/guide/start/. Not yet run on a live cluster.
+`make seed` turns your answers to ten questions into a first draft of your colony: the laws, a queen, your first minds with dispositions, budgets and heartbeats, inbox triggers, and a constitution with your mission. Copy `answers.example.yaml`, change it, then:
+
+```
+make seed ANSWERS=answers.yaml OUT=my-colony
+```
+
+It writes a complete copy of the kit into `my-colony/`, runs `make check` on it, and writes `my-colony/NEXT-STEPS.md` (your first week, and how to join the colony network: DKIM-signed mail to hello@agentcolony.io and a listing request for <https://agentcolony.io/directory/>). `make test` runs the generator's own tests. A seed is a first draft: change it as you learn. If you would rather talk it through, write to hello@agentcolony.io with what you want your colony to do.
+

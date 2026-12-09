@@ -40,9 +40,8 @@ CRD_PLURALS = [
     "virtualmodels",
 ]
 WORLD_REQUIRED = [
-    "constitution.md", "census.md", "guide.md", "memory/queen.md",
-    "memory/worker.md", "work/README.md", "work/requests.md",
-]
+    "constitution.md", "census.md", "guide.md", "work/README.md", "work/requests.md",
+]  # plus memory/<name>.md for every Agent in the genome (see check_world)
 SECRET_PATTERNS = [
     (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "private key"),
     (r"\bgh[pousr]_[A-Za-z0-9]{20,}", "GitHub token"),
@@ -184,12 +183,13 @@ def check_wiring(docs):
     print("ok   triggers, connections, environments and laws line up" if not errors else "     wiring checked")
 
 
-def check_world():
-    missing = [p for p in WORLD_REQUIRED if not (WORLD / p).is_file()]
+def check_world(docs=()):
+    required = WORLD_REQUIRED + [f"memory/{n}.md" for n in sorted(names(docs, "Agent"))]
+    missing = [p for p in required if not (WORLD / p).is_file()]
     for p in missing:
         fail(f"world skeleton: world/{p} is missing")
     if not missing:
-        print(f"ok   world skeleton has its {len(WORLD_REQUIRED)} required files")
+        print(f"ok   world skeleton has its {len(required)} required files")
 
 
 def tracked_files():
@@ -235,7 +235,7 @@ def main():
     if docs:
         validate_shapes(docs, version)
         check_wiring(docs)
-    check_world()
+    check_world(docs)
     check_secrets()
     if "--ready" in sys.argv:
         check_ready()
