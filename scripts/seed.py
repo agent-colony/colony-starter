@@ -384,7 +384,7 @@ def seed(a, out, force):
             sys.exit(f"{out} is not empty. Pick another --out, or add --force to replace it.")
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("genome", "world", "scripts", "kora.version", "LICENSE"):
+    for name in ("genome", "world", "scripts", "receipts", "kora.version", "LICENSE"):
         src = ROOT / name
         if not src.exists():
             continue
