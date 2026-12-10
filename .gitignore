@@ -2,3 +2,4 @@
 __pycache__/
 SEED.md
 seed-out/
+.colony-keys/

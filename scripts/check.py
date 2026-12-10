@@ -226,6 +226,10 @@ def check_ready():
                 bad += 1
     if not bad:
         print("ok   no placeholders left in genome/")
+    doc = ROOT / "colony.json"
+    if doc.is_file() and "REPLACE_ME" in doc.read_text():
+        fail("colony.json: still has the placeholder domain; run `make receipts-init NAME=... DOMAIN=...`")
+        bad += 1
 
 
 def main():

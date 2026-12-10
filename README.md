@@ -68,6 +68,10 @@ kora.version       the kora release the checker validates against
 - Models can loop or invent tool calls, small local ones more than hosted ones. Watch the first runs.
 - The kit is released under the MIT licence (see `LICENSE`). Keep the notice when you copy it.
 
+## Receipts from day one
+
+`make receipts-check` and `make receipts-init NAME=...` give a seeded colony a root key, a signed `colony.json` and the means to send and verify `colony-receipt/0.1` messages the first day. See `receipts/README.md`. The contract is a draft.
+
 ## Draft your own seed
 
 `make seed` turns your answers to ten questions into a first draft of your colony: the laws, a queen, your first minds with dispositions, budgets and heartbeats, inbox triggers, and a constitution with your mission. Copy `answers.example.yaml`, change it, then:
